@@ -758,7 +758,11 @@ export class Game {
   // ---------------------------------------------------------- camera
   updateCamera(dt) {
     const p = this.state.pos;
-    const target = new THREE.Vector3(p.x, p.y + 3.5, p.z);
+    // Ease the height the camera looks at, so stepping up a stair or ledge (which lifts the
+    // player instantly) glides the view up instead of tilting the whole world in one frame.
+    if (!this._camInit || Math.abs(p.y - this._camY) > 20) this._camY = p.y;
+    this._camY += (p.y - this._camY) * (1 - Math.exp(-dt * 12));
+    const target = new THREE.Vector3(p.x, this._camY + 3.5, p.z);
     const cp = Math.cos(this.cam.pitch);
     const dir = new THREE.Vector3(Math.sin(this.cam.yaw) * cp, Math.sin(this.cam.pitch), Math.cos(this.cam.yaw) * cp);
     // The camera always eases smoothly toward its unobstructed spot (like the original Obby).
