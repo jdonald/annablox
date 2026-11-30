@@ -68,10 +68,14 @@ function buildCourse() {
   box(0, 0, 0, 16, 2, 12, 0xcfd6df, { studs: true });
   checkpoint(1, 0, 0, 0, 0xff3b30);
   game.sign(['Stage 1', 'Rainbow Xylophone'], -9.5, 0, -2);
+  // The first five keys touch, so you can walk up them like stairs (as in the Roblox obby);
+  // only the last two have gaps to hop.
   for (let i = 0; i < 7; i++) {
-    const z = -12 - i * 8;
+    const walk = i < 5;
+    const z = walk ? -10 - i * 8 : -12 - i * 8;
+    const depth = walk ? 8 : 4;
     const width = 15 - i * 1.1;
-    box(0, i * 0.5, z, width, 1.2, 4, RAINBOW[i], { extra: { note: NOTE[i] }, matOpts: { emissive: RAINBOW[i], emissiveIntensity: 0.15 } });
+    box(0, i * 0.5, z, width, 1.2, depth, RAINBOW[i], { extra: { note: NOTE[i] }, matOpts: { emissive: RAINBOW[i], emissiveIntensity: 0.15 } });
     box(-width / 2 - 0.5, i * 0.5 - 0.6, z, 0.6, 3, 0.6, 0xdddddd, { noCollide: true });
     box(width / 2 + 0.5, i * 0.5 - 0.6, z, 0.6, 3, 0.6, 0xdddddd, { noCollide: true });
   }
@@ -250,7 +254,7 @@ const run = { stage: 1, checkpoint: null, deaths: 0, won: false, startTime: 0 };
 const stageEl = document.getElementById('stage');
 const timerEl = document.getElementById('timer');
 const STAGE_TIPS = {
-  1: 'Hop across the rainbow!',
+  1: 'Walk up the rainbow, then hop the gaps!',
   2: 'Climb through the forest!',
   3: 'Fall in? Hold jump to swim up and leap out!',
   4: 'Super jumps in space!',
